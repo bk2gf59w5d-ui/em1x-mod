@@ -1,0 +1,19 @@
+{
+  "base": {
+    "model": "E-M1X",
+    "model_code": "134",
+    "firmware": "2.4",
+    "file": "OLY_E_134_2400_0000_0000.BIN",
+    "sha256": "275995ec4cbe58fc40d0a54f670fd4308e2261584fa4c0b1089206a4250cb712"
+  },
+  "patches": {
+    "video": [
+      {"offset": "0x33E3C8", "old": "C8 09", "new": "C8 04", "note": "mode 4 branch to huge-limit path"},
+      {"offset": "0x33E3CC", "old": "2C CC 06 CA 05 2C 20 1C", "new": "FC CC 70 70 70 70 CB CB", "note": "mov 1740/bra/mov 7200 -> mov 0x70707070 + CB CB"}
+    ],
+    "focus_stacking": [
+      {"offset": "0x68BEB2", "old": "C9 04", "new": "CB CB", "note": "whitelist check forced enabled (experimental)"}
+    ]
+  },
+  "checksum": "block checksum = -(sum of little-endian uint32 over head + unscrambled body + tail[:0x1C])"
+}

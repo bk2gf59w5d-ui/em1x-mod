@@ -1,0 +1,10 @@
+*.BIN
+*.bin
+*.zip
+*.exe
+*.rar
+out/
+build/
+__pycache__/
+*.pyc
+.DS_Store
