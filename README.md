@@ -1,3 +1,7 @@
+[![Release](https://img.shields.io/github/v/release/bk2gf59w5d-ui/em1x-mod?display_name=tag&sort=semver)](https://github.com/bk2gf59w5d-ui/em1x-mod/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+
 # E-M1X v2.4 自定义固件补丁（视频限时 + 景深合成）
 
 > 非官方项目，与 OM Digital Solutions 无关。刷机有风险，详见 [DISCLAIMER.md](DISCLAIMER.md)。
