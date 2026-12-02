@@ -7,7 +7,23 @@
 - 一张 **FAT32** SD 卡（≤32 GB 最稳；SDXC 大卡可能被相机拒绝）
 - 满电电池
 
-## 生成修改固件
+## 生成 Stage13
+
+从 Release 下载 Stage13 Builder 并解压，运行：
+
+```powershell
+.\build-stage13.ps1
+```
+
+或：
+
+```cmd
+build-stage13.cmd
+```
+
+生成器会从 OM 官方服务器下载 E-M1X v2.4，并生成 `out\E1349999.BIN`。
+
+## 生成基础 video_fcs 版本
 
 ```bash
 python scripts/download_fw.py E134

@@ -11,18 +11,66 @@ Stage13 是基于官方 **E-M1X v2.4** 的本地研究构建，把六套自定�
 限时解除和景深合成镜头白名单解除合并到一起。**本仓库不包含、也不重新分发
 完整的官方或修改后固件二进制。**
 
+## 下载 Stage13 Builder
+
+- [Windows 单文件生成器](https://github.com/bk2gf59w5d-ui/em1x-mod/releases/download/v2.1.0/EM1X-Stage13-Builder.exe)
+  （9,522,015 字节，SHA-256 `5DCDEF19D3129445A82A4755450CDCCD31BFAF1B0AB8C0C884604B4F21D66490`）
+- [源码与补丁包](https://github.com/bk2gf59w5d-ui/em1x-mod/releases/download/v2.1.0/EM1X-Stage13-Builder-v2.1.0.zip)
+
+两个附件都不包含任何 `BIN` 固件。Windows 单文件生成器只包含 Python 运行时、
+生成脚本和 8.8 KB 的 Stage13 补丁清单，因此体积约 9.5 MB，而不是 126 MB。
+
 ## 获取方式与边界
 
 相机固件属于厂商的受版权保护软件。请通过 OM Digital Solutions 的官方更新
 工具获取原厂固件，并自行判断所在地法律及软件许可协议是否允许修改。
 
-本仓库提供：
+Release 提供 **Stage13 Builder**，不包含完整相机固件：
+
+- 从 OM 官方服务器下载 E-M1X v2.4；
+- 校验官方固件 SHA-256；
+- 应用 Stage13 的 793 字节变化；
+- 本地生成并验证 `E1349999.BIN`；
+- 输出 `DCOLYMP` 刷机文件；
+- 不向 GitHub 上传生成后的固件。
+
+仓库同时提供：
 
 - `video_fcs` 基础补丁的构建和校验脚本；
 - Stage13 的结构记录、构建指纹和验证结果；
 - 固件容器、校验和与补丁位置的逆向研究笔记。
 
-本仓库不提供 Stage13 或官方固件的下载。
+本仓库不提供 Stage13 或官方固件的第三方镜像。
+
+## 快速生成
+
+下载 `EM1X-Stage13-Builder-v2.1.0.zip`，解压后：
+
+- Windows：双击 `build-stage13.cmd`；
+- PowerShell：运行 `.\build-stage13.ps1`；
+- 已下载官方固件：
+
+```powershell
+python scripts\make_stage13.py OLY_E_134_2400_0000_0000.BIN out\E1349999.BIN
+```
+
+- 未下载官方固件：
+
+```powershell
+python scripts\make_stage13.py --download out\E1349999.BIN
+```
+
+Windows 用户也可以直接运行 `EM1X-Stage13-Builder.exe`。程序会从 OM 官方
+服务器下载 v2.4、校验官方 SHA-256、在本地生成固件，并在输出后再次校验
+Stage13 SHA-256。
+
+生成成功应显示：
+
+```text
+SHA256: 1aa9812cc8d041ebee0106e48c37bef7f42582fa1e1cd319d86449f18218b96e
+8/8 block checksums verified
+Stage13 generation: PASS
+```
 
 ## Stage13 研究构建指纹
 

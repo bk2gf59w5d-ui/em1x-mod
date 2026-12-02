@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.1.0 — 2026-12-02
+
+- Added a local Stage13 firmware generator.
+- The Release package contains no complete camera firmware.
+- The builder downloads or accepts an official E-M1X v2.4 image, verifies its
+  SHA-256, applies a digest-anchored 793-byte patch manifest, recomputes all
+  container checksums and verifies the final Stage13 SHA-256.
+- Added `build-stage13.cmd` and `build-stage13.ps1` entry points.
+
 ## v2.0.0 — 2026-12-02
 
 - Published the Stage13 firmware research record and fingerprints.
