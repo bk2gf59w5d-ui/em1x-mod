@@ -2,8 +2,9 @@
 
 ## v2.0.0 — 2026-12-02
 
-- Added the full Stage13 `E1349999.BIN` as a GitHub Release asset.
-- Based on the official E-M1X v2.4 firmware.
+- Published the Stage13 firmware research record and fingerprints.
+- Based on the official E-M1X v2.4 firmware; no complete firmware binary is
+  redistributed.
 - Includes six custom LOOKs: Astia, Portra 400, Classic Neg, Eterna, Polaroid
   and Cross Proc.
 - Includes the video 29:59 limit patch.

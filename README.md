@@ -2,31 +2,36 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 
-# OM-D E-M1X Stage13 自定义固件
+# OM-D E-M1X Stage13 固件研究记录
 
 > 非官方社区项目，与 OM Digital Solutions 无关。修改固件存在无法开机、
 > 功能异常和数据损失风险，详见 [DISCLAIMER.md](DISCLAIMER.md)。
 
-Stage13 基于官方 **E-M1X v2.4** 构建，把六套自定义 LOOK、视频限时解除和
-景深合成镜头白名单解除合并到同一个 `E1349999.BIN`。
+Stage13 是基于官方 **E-M1X v2.4** 的本地研究构建，把六套自定义 LOOK、视频
+限时解除和景深合成镜头白名单解除合并到一起。**本仓库不包含、也不重新分发
+完整的官方或修改后固件二进制。**
 
-## 下载
+## 获取方式与边界
 
-完整固件作为 GitHub Release 附件发布：
+相机固件属于厂商的受版权保护软件。请通过 OM Digital Solutions 的官方更新
+工具获取原厂固件，并自行判断所在地法律及软件许可协议是否允许修改。
 
-**[下载 E1349999.BIN](https://github.com/bk2gf59w5d-ui/em1x-mod/releases/download/v2.0.0/E1349999.BIN)**
+本仓库提供：
 
-文件超过 GitHub 普通 Git 仓库的 100 MB 单文件限制，因此不放入源码历史。
-下载后可直接用于 SD 卡刷机，也可重命名为 `E1349999.BIN`。
+- `video_fcs` 基础补丁的构建和校验脚本；
+- Stage13 的结构记录、构建指纹和验证结果；
+- 固件容器、校验和与补丁位置的逆向研究笔记。
 
-## 固件信息
+本仓库不提供 Stage13 或官方固件的下载。
+
+## Stage13 研究构建指纹
 
 | 项目 | 值 |
 |---|---|
 | 相机 | OM-D E-M1X，型号代码 `1340` |
 | 基础固件 | 官方 v2.4，`OLY_E_134_2400_0000_0000.BIN` |
 | 显示版本 | `2.4`，修改版不提升菜单版本号 |
-| 更新文件名 | `E1349999.BIN` |
+| 本地研究文件名 | `E1349999.BIN`（不随仓库分发） |
 | 文件大小 | 126,222,368 字节 |
 | SHA-256 | `1AA9812CC8D041EBEE0106E48C37BEF7F42582FA1E1CD319D86449F18218B96E` |
 | 官方 v2.4 SHA-256 | `275995EC4CBE58FC40D0A54F670FD4308E2261584FA4C0B1089206A4250CB712` |
@@ -73,28 +78,23 @@ H.265 或 10-bit 视频编码路径。修改 SPS、提高 Level 或改显示码�
 - 不保证所有第三方镜头支持景深合成。
 - 不解除一次录制最多 5 个 MOV 分片的限制。
 
-## 刷机步骤
+## 本地修改固件的刷机风险
 
-1. 准备一张 FAT32/VFAT SDHC 卡，建议不超过 32 GB；
-2. 在卡根目录建立大写目录 `DCOLYMP`；
-3. 把下载的固件改名为 `E1349999.BIN` 并放入 `DCOLYMP`；
-4. 相机完全关机，电池电量充足，卡插入**卡槽 1**；
-5. **按住 OK 键**再开机；
-6. 屏幕黑屏、机身橙色 LED 常亮表示正在写入；
-7. 等待 LED 快速闪烁，期间绝不能断电、拔卡或关机；
-8. 完成后关机，再正常开机；确认版本和功能后按需要格式化 SD 卡。
+修改固件可能导致无法开机、功能异常或数据损失。本仓库不鼓励用户刷入来源
+不明的固件。如果你在符合当地法律和许可协议的前提下自行构建了测试镜像，应
+保留原厂恢复固件、使用满电电池，并自行承担风险。
 
 详细说明：[docs/INSTALL.md](docs/INSTALL.md)。
 
 ## 回滚
 
-下载 OM 官方 E-M1X v2.4 固件，将其改名为 `E1349999.BIN`，用相同流程刷回。
-建议刷机前把官方 v2.4 固件保存在电脑和另一张 SD 卡上。
+如需恢复，请使用 OM 官方 E-M1X v2.4 固件和官方更新流程。不要使用第三方
+来源的恢复镜像。
 
 ## 验证范围
 
 - Stage13 的 8 个容器块全部通过校验和；
-- 当前发布文件 SHA-256 与上表一致；
+- 上述本地研究构建的 SHA-256 与记录一致；
 - 视频限时与景深合成补丁点匹配；
 - 该文件已在 OM-Emu 的 E-M1X 模型中加载，完成基础启动、拍摄、回放和菜单会话。
 
@@ -113,8 +113,8 @@ python scripts/make_patched_fw.py OLY_E_134_2400_0000_0000.BIN E1349999.BIN vide
 python scripts/verify_bin.py E1349999.BIN --fcs
 ```
 
-该脚本生成的是基础 `video_fcs` 版本，不包含 Stage13 的六套 LOOK。Stage13
-的完整产物以上面的 Release 附件为准。
+该脚本生成的是基础 `video_fcs` 版本，不包含 Stage13 的六套 LOOK。仓库目前
+不提供 Stage13 的完整构建产物。
 
 ## 致谢
 
@@ -132,8 +132,9 @@ python scripts/verify_bin.py E1349999.BIN --fcs
 
 ## English summary
 
-Stage13 is an unofficial build based on the official OM-D E-M1X firmware v2.4.
-It combines six custom LOOKs, the video recording-time limit patch and the
-focus-stacking lens-whitelist patch. The full 126 MB firmware is distributed as
-a GitHub Release asset. It does not provide internal 4:2:2 10-bit recording.
-Flashing modified firmware is irreversible unless you keep a recovery image.
+Stage13 is an unofficial research build based on the official OM-D E-M1X
+firmware v2.4. It combines six custom LOOKs, the video recording-time limit
+patch and the focus-stacking lens-whitelist patch. Complete firmware binaries
+are not redistributed by this repository. It does not provide internal 4:2:2
+10-bit recording. Flashing modified firmware is irreversible unless you keep a
+recovery image.
