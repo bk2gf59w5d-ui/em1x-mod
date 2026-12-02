@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.0.0 — 2026-12-02
+
+- Added the full Stage13 `E1349999.BIN` as a GitHub Release asset.
+- Based on the official E-M1X v2.4 firmware.
+- Includes six custom LOOKs: Astia, Portra 400, Classic Neg, Eterna, Polaroid
+  and Cross Proc.
+- Includes the video 29:59 limit patch.
+- Includes the focus-stacking lens-whitelist patch.
+- Re-verified all 8 firmware container blocks.
+- Documented that internal 4:2:2 10-bit recording is not available on E-M1X.
+
 ## v1.0.0 — 2026-11-21
 
 - Initial public release.
