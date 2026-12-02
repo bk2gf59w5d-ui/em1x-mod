@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Documented the E-M1X SD-card recovery/update sequence using a camera-formatted
+  sub-32 GB card, `DCOLYMP/E1349999.BIN`, slot 1, AEL/AFL and battery insertion.
+
 ## v2.1.0 — 2026-12-02
 
 - Added a local Stage13 firmware generator.
