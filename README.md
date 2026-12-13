@@ -20,6 +20,30 @@ Stage13 是基于官方 **E-M1X v2.4** 的本地研究构建，把六套自定�
 两个附件都不包含任何 `BIN` 固件。Windows 单文件生成器只包含 Python 运行时、
 生成脚本和 8.8 KB 的 Stage13 补丁清单，因此体积约 9.5 MB，而不是 126 MB。
 
+## QLUT048 + 3:2 XPan（v2.3.0）
+
+Release v2.3.0 提供 Stage13 → QLUT048 + 3:2 XPan 的差分补丁，不包含完整
+固件。相机已确认：
+
+- 将 **`Q-LUT`** 绑定到自定义按键；
+- 短按按键开启/关闭 QLUT；
+- 按住按键并拨盘选择 Q1–Q8；
+- 当前槽位显示在拍照界面左下角、画面模式上方；
+- Vivid、Nature、Muted、Portrait 下 Q1–Q8 输出正常。
+
+补丁还包含 E-M1X QLUT 状态持久化、上一代颗粒引擎，以及 3:2 菜单映射到
+隐藏 XPan ID8 的 65:24 几何。
+
+用法：
+
+```powershell
+python scripts\make_stage13.py --download out\E1349999.BIN
+python scripts\apply_qlut048_3to2_xpan.py out\E1349999.BIN out\E1349999_QLUT048.BIN
+```
+
+`QLU40.BIN` 与 `QLU41.BIN` 放在 SD 卡根目录。详细说明：
+[docs/QLUT048_3TO2_XPAN.md](docs/QLUT048_3TO2_XPAN.md)。
+
 ## 获取方式与边界
 
 相机固件属于厂商的受版权保护软件。请通过 OM Digital Solutions 的官方更新

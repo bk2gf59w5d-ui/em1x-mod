@@ -5,6 +5,15 @@
 - Documented the E-M1X SD-card recovery/update sequence using a camera-formatted
   sub-32 GB card, `DCOLYMP/E1349999.BIN`, slot 1, AEL/AFL and battery insertion.
 
+## v2.3.0 — 2026-12-13
+
+- Added a Stage13 → QLUT048 + 3:2 XPan differential patch.
+- Added E-M1X QLUT state persistence and previous-generation grain patches.
+- Added a custom-button workflow: short press toggles QLUT; hold + dial selects
+  Q1-Q8.
+- Documented the lower-left shooting HUD slot label above Picture Mode.
+- Added a hidden ID8 XPan mapping for the 3:2 menu selection.
+
 ## v2.1.0 — 2026-12-02
 
 - Added a local Stage13 firmware generator.
